@@ -1,0 +1,18 @@
+import {StrictMode,useEffect,useLayoutEffect,useState,lazy,Suspense} from 'react';
+import {createRoot} from 'react-dom/client';
+import {LazyMotion, domAnimation, MotionConfig, useReducedMotion} from 'motion/react';
+import * as m from 'motion/react-m';
+import {pageProps} from './components/animation';
+import Home from './pages/Home';
+import {Icon} from './components/ui';
+import './style.css';
+const routes = new Set(['jobs','weather','expenses','manicure']);
+const projects:Partial<Record<string,React.LazyExoticComponent<()=>React.JSX.Element>>>={jobs:lazy(()=>import('./pages/Jobs')),weather:lazy(()=>import('./pages/Weather')),expenses:lazy(()=>import('./pages/Expenses')),manicure:lazy(()=>import('./pages/Manicure'))};
+function useTheme(){const [dark,setDark]=useState(()=>{try{const stored=localStorage.getItem('portfolio-theme');if(stored!==null)return stored==='dark';}catch{}return matchMedia('(prefers-color-scheme: dark)').matches;});useLayoutEffect(()=>{document.documentElement.classList.toggle('dark',dark);document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());try{localStorage.setItem('portfolio-theme',dark?'dark':'light');}catch{}const frame=requestAnimationFrame(()=>{document.documentElement.dataset.themeReady='true';});return()=>cancelAnimationFrame(frame);},[dark]);return {dark,setDark};}
+// PKCE confirmation returns a query code. Restore the hash route without deleting it.
+if (!location.hash && new URLSearchParams(location.search).has('code')) {
+  const callbackUrl=new URL(location.href);callbackUrl.hash='/manicure';history.replaceState(history.state,'',callbackUrl);
+}
+function route(){return location.hash.replace(/^#\/?/,'').split('/')[0]||'';}
+function App(){const reduced=useReducedMotion();const [current,setCurrent]=useState(route);const {dark,setDark}=useTheme();useEffect(()=>{const listener=()=>setCurrent(route());window.addEventListener('hashchange',listener);return()=>window.removeEventListener('hashchange',listener);},[]);useEffect(()=>{const frame=requestAnimationFrame(()=>{if(routes.has(current)){window.scrollTo(0,0);document.getElementById('main-content')?.focus();}else if(current){document.getElementById(current)?.scrollIntoView();}else window.scrollTo(0,0);});return()=>cancelAnimationFrame(frame);},[current]);const Project=projects[current];return <><a href="#main-content" className="skip-link" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus();}}>К содержанию</a><header className="site-header"><div className="container header-row"><a className="brand" href="#/" aria-label="Андраник Енгоян, главная">AE<span>.</span></a><nav aria-label="Основная навигация"><a href="#/projects">Проекты</a><a href="#/about">Обо мне</a><a href="#/contact">Контакты</a></nav><button className="icon-btn theme-toggle" type="button" aria-label={dark?'Светлая тема':'Тёмная тема'} title={dark?'Светлая тема':'Тёмная тема'} onClick={()=>setDark(!dark)}><Icon name={dark?'sun':'moon'}/></button></div></header>{Project?<m.main key={current} id="main-content" tabIndex={-1} data-page-motion {...pageProps(reduced)}><Suspense fallback={<div className="container page">Загрузка проекта…</div>}><Project/></Suspense></m.main>:<Home/>}<footer className="container footer"><span>Андраник Енгоян · Frontend</span><span className="mono">Vite / React / TypeScript</span></footer></>;}
+createRoot(document.getElementById('root')!).render(<StrictMode><LazyMotion features={domAnimation} strict><MotionConfig reducedMotion="user"><App/></MotionConfig></LazyMotion></StrictMode>);
