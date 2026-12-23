@@ -1,0 +1,1 @@
+function a(t){return new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:2}).format(t)}function c(t=new Date){const r=t.getFullYear(),n=String(t.getMonth()+1).padStart(2,"0"),e=String(t.getDate()).padStart(2,"0");return`${r}-${n}-${e}`}export{c as l,a as r};
