@@ -83,9 +83,11 @@ export function addDemoSlot(state:DemoState,role:DemoRole,start:string,id:string
   if(state.slots.some(s=>Date.parse(s.starts_at)<Date.parse(end)&&Date.parse(s.ends_at)>time))return fail('Интервал пересекается с существующим временем.');
   return {ok:true,state:{...state,slots:[...state.slots,{id,starts_at:new Date(time).toISOString(),ends_at:end,is_open:true}].sort((a,b)=>a.starts_at.localeCompare(b.starts_at))}};
 }
-export function setDemoSlotOpen(state:DemoState,role:DemoRole,slotId:string,open:boolean):ChangeResult {
+export function setDemoSlotOpen(state:DemoState,role:DemoRole,slotId:string,open:boolean,now:Date=new Date()):ChangeResult {
   if(!DEMO_USERS[role].isAdmin)return fail('Только администратор может управлять расписанием.');
-  if(!state.slots.some(s=>s.id===slotId))return fail('Время не найдено.');
+  const slot=state.slots.find(s=>s.id===slotId);
+  if(!slot)return fail('Время не найдено.');
+  if(open&&!isFutureSlot(slot,now))return fail('Нельзя открыть время в прошлом.');
   if(!open&&state.bookings.some(b=>isActiveBooking(b)&&b.slot_id===slotId))return fail('Время занято записью. Сначала отмените её.');
   return {ok:true,state:{...state,slots:state.slots.map(s=>s.id===slotId?{...s,is_open:open}:s)}};
 }

@@ -109,7 +109,7 @@ function BookingDashboard({data,isAdmin,userId,userLabel,actions,demo}:Dashboard
         <button type="submit" className="button primary justify-self-start" disabled={busy||!parsedStart}><Icon name="plus" size={17}/> Добавить время</button>
       </form>
       <div className="mt-6"><label>Дата расписания<input type="date" value={slotDate} onChange={e=>setSlotDate(e.target.value)}/></label>
-        {!daySlots.length?<p className="empty">На эту дату времени ещё нет.</p>:<ul className="manicure-list mt-3">{daySlots.map(slot=><li className="list-row manicure-booking-row" key={slot.id}><div><strong>{timeLabel(slot.starts_at)}–{timeLabel(slot.ends_at)}</strong><p className="small muted">{activeBySlot.has(slot.id)?'Занято':slot.is_open?'Открыто':'Закрыто'}</p></div><button className="button secondary" disabled={busy||activeBySlot.has(slot.id)} onClick={()=>void run(()=>actions.setOpen(slot.id,!slot.is_open),slot.is_open?'Время закрыто.':'Время открыто.')}>{slot.is_open?'Закрыть':'Открыть'}</button></li>)}</ul>}
+        {!daySlots.length?<p className="empty">На эту дату времени ещё нет.</p>:<ul className="manicure-list mt-3">{daySlots.map(slot=><li className="list-row manicure-booking-row" key={slot.id}><div><strong>{timeLabel(slot.starts_at)}–{timeLabel(slot.ends_at)}</strong><p className="small muted">{activeBySlot.has(slot.id)?'Занято':slot.is_open?'Открыто':'Закрыто'}</p></div><button className="button secondary" disabled={busy||activeBySlot.has(slot.id)||(!slot.is_open&&!isFutureSlot(slot))} onClick={()=>void run(()=>actions.setOpen(slot.id,!slot.is_open),slot.is_open?'Время закрыто.':'Время открыто.')}>{slot.is_open?'Закрыть':'Открыть'}</button></li>)}</ul>}
       </div>
     </section>}
   </>;

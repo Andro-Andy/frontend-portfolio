@@ -1,4 +1,4 @@
-import {localDate} from '../../lib/format';
+import {localDate,isCalendarDate} from '../../lib/format';
 export const categories=['Продукты','Транспорт','Дом','Здоровье','Развлечения','Другое'] as const;
 export type Category=typeof categories[number];
 export type Expense={id:string;amountKopecks:number;category:Category;date:string;description:string};
@@ -12,7 +12,7 @@ export function demoExpenses():Expense[]{const month=localDate().slice(0,7);retu
  {id:'demo-e',amountKopecks:125000,category:'Продукты',date:month+'-10',description:'Магазин (демо)'}
  ];}
 export function parseAmount(text:string):number|null {const value=text.trim().replace(',','.');if(!/^\d{1,7}(\.\d{1,2})?$/.test(value))return null;const [whole,fraction='']=value.split('.');const cents=Number(whole)*100+Number(fraction.padEnd(2,'0'));return cents>0&&Number.isSafeInteger(cents)?cents:null;}
-export function isDate(date:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;const d=new Date(date+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===date;}
+export const isDate=isCalendarDate;
 export function validateExpense(draft:Draft):string|null{if(parseAmount(draft.amount)===null)return 'Введите положительную сумму, до двух знаков после запятой.';if(!isDate(draft.date))return 'Укажите корректную дату.';if(!categories.includes(draft.category))return 'Выберите категорию.';if(draft.description.length>100)return 'Описание слишком длинное.';return null;}
 export function makeExpense(draft:Draft,id:string):Expense|null {const amount=parseAmount(draft.amount);if(amount===null||validateExpense(draft))return null;return {id,amountKopecks:amount,category:draft.category,date:draft.date,description:draft.description.trim()};}
 export function isExpenses(value:unknown):value is Expense[]{return Array.isArray(value)&&value.every((x:unknown)=>typeof x==='object'&&x!==null&&'id'in x&&typeof x.id==='string'&&'amountKopecks'in x&&typeof x.amountKopecks==='number'&&Number.isSafeInteger(x.amountKopecks)&&x.amountKopecks>0&&'category'in x&&categories.some(c=>c===x.category)&&'date'in x&&typeof x.date==='string'&&isDate(x.date)&&'description'in x&&typeof x.description==='string');}

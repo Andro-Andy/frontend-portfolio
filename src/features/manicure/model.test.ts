@@ -57,6 +57,13 @@ describe('изолированное демо маникюра',()=>{
     expect(addDemoSlot(s,'admin',now.toISOString(),'past',now).ok).toBe(false);
     expect(addDemoSlot(s,'admin','2027-01-03T08:00:00Z','new-slot',now).ok).toBe(true);
   });
+  it('не открывает прошедший закрытый слот',()=>{
+    const s=fresh(),slot=s.slots[0]!;
+    const closed=changed(setDemoSlotOpen(s,'admin',slot.id,false,now));
+    const later=new Date(Date.parse(slot.ends_at)+1);
+    expect(setDemoSlotOpen(closed,'admin',slot.id,true,later).ok).toBe(false);
+    expect(setDemoSlotOpen(closed,'admin',slot.id,true,now).ok).toBe(true);
+  });
   it('проверяет даты в МСК и фиксированную длину интервала',()=>{
     expect(parseMoscowDateTime('2026-12-24T10:00')).toBe('2026-12-24T07:00:00.000Z');
     expect(parseMoscowDateTime('2026-02-31T10:00')).toBeNull();
