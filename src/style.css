@@ -45,7 +45,16 @@
 /* В оформлении используются только переменные палитры выше. */
 .hero{position:relative;isolation:isolate}
 .hero > div:not(.hero-ambient),.hero-aside{position:relative;z-index:1}
-.hero-ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:20px}
+/* Fade the ambient layer itself at every edge so animated blur never has a hard crop. */
+.hero-ambient {
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+  -webkit-mask-image:linear-gradient(to right,transparent,currentColor 13%,currentColor 87%,transparent),linear-gradient(to bottom,transparent,currentColor 12%,currentColor 88%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,currentColor 13%,currentColor 87%,transparent),linear-gradient(to bottom,transparent,currentColor 12%,currentColor 88%,transparent);
+  mask-composite:intersect;
+}
+.hero > div:not(.hero-ambient){min-width:0}
+.hero .role,.hero .lead{max-width:100%;overflow-wrap:anywhere}
 .hero-orb{position:absolute;display:block;width:clamp(115px,26vw,280px);height:clamp(115px,26vw,280px);border-radius:50%;filter:blur(38px);opacity:var(--orb-opacity);background:var(--accent);will-change:transform}
 .hero-orb.one{top:12%;left:5%}
 .hero-orb.two{right:7%;bottom:8%;background:var(--secondary-accent);width:clamp(95px,22vw,220px);height:clamp(95px,22vw,220px);opacity:calc(var(--orb-opacity)*.8)}
