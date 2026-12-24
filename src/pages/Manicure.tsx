@@ -71,7 +71,7 @@ function BookingDashboard({data,isAdmin,userId,userLabel,actions,demo}:Dashboard
       <button className="button secondary" disabled={busy} onClick={()=>void run(actions.refresh,'Данные обновлены.',false)}>Обновить</button>
     </section>
     <div aria-live="polite" className="manicure-feedback">{notice&&<p className="manicure-success"><Icon name="check" size={18}/>{notice}</p>}{error&&<p className="alert" role="alert">{error}</p>}{busy&&<p className="small muted">Выполняется запрос…</p>}</div>
-    {!isAdmin&&<section className="panel">
+    {!isAdmin&&<section className="panel manicure-booking">
       <h2 className="text-xl mb-2">Новая запись</h2>
       <p className="small muted mb-4">Выберите услугу, затем свободное время. Окончательное бронирование проверяется при подтверждении.</p>
       <form className="grid gap-4" onSubmit={submitBook} noValidate>
@@ -87,7 +87,7 @@ function BookingDashboard({data,isAdmin,userId,userLabel,actions,demo}:Dashboard
         <button className="button primary justify-self-start" type="submit" disabled={busy||!selectedSlot||!selectedService}>Подтвердить запись <Icon name="check" size={17}/></button>
       </form>
     </section>}
-    <section className="panel">
+    <section className="panel manicure-records">
       <div className="manicure-heading"><div><h2 className="text-xl">{isAdmin?'Записи клиентов':'Мои записи'}</h2><p className="small muted mt-1">{isAdmin?'Активные и отменённые записи':'Здесь отображаются только ваши записи'}.</p></div><span className="pill">Активных: {visibleBookings.filter(isActiveBooking).length}</span></div>
       {!visibleBookings.length?<p className="empty">Записей пока нет.</p>:<ul className="mt-3 manicure-list">{visibleBookings.map(booking=>{
         const slot=slotMap.get(booking.slot_id),service=serviceMap.get(booking.service_id);
@@ -100,7 +100,7 @@ function BookingDashboard({data,isAdmin,userId,userLabel,actions,demo}:Dashboard
         </div>{active&&(remove===booking.id?<div className="actions"><span className="small">Отменить запись?</span><button className="button secondary" disabled={busy} onClick={()=>void run(async()=>{await actions.cancel(booking.id);setRemove(null);},'Запись отменена.')}>Да, отменить</button><button className="button secondary" disabled={busy} onClick={()=>setRemove(null)}>Назад</button></div>:<button className="button secondary" disabled={busy} aria-label={'Отменить запись '+(slot?intervalLabel(slot):'')} onClick={()=>setRemove(booking.id)}>Отменить</button>)}</li>;
       })}</ul>}
     </section>
-    {isAdmin&&<section className="panel">
+    {isAdmin&&<section className="panel manicure-schedule">
       <h2 className="text-xl mb-2">Расписание мастера</h2>
       <p className="small muted mb-4">Окна по {SLOT_MINUTES} минут; можно открывать и закрывать время. Занятое время нельзя закрыть до отмены записи.</p>
       <form onSubmit={submitSlot} className="grid gap-3 manicure-add-slot">
@@ -175,7 +175,7 @@ function AuthForm({client}:{client:ManicureClient}){
       }
     }catch(err){setError(userMessage(err));}finally{setPassword('');setBusy(false);}
   }
-  return <section className="panel">
+  return <section className="panel manicure-auth">
     <h2 className="text-xl">{signup?'Регистрация':'Вход'}</h2>
     <p className="small muted mt-2 mb-4">{signup?'Создайте аккаунт и подтвердите электронную почту.':'Войдите, чтобы создать, просмотреть или отменить свою запись.'}</p>
     <form onSubmit={submit} className="grid gap-4 manicure-auth-form">

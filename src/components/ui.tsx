@@ -8,5 +8,19 @@ export function Icon({name,size=20}:{name:IconName,size?:number}){
  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 export function CodeLink({path}:{path:string}){const repo=import.meta.env.VITE_REPOSITORY_URL as string|undefined;return <a className="button secondary" href={repo?repo.replace(/\/$/,'')+'/tree/main/'+path:import.meta.env.BASE_URL+'source.zip'} target="_blank" rel="noreferrer"><Icon name="github" size={16}/>Код</a>;}
-export function ProjectLayout({index,title,description,children,task,solution,improve}:{index:string;title:string;description:string;children:ReactNode;task:string;solution:string;improve:string}){const reduced=useReducedMotion();return <div className="page container"><a className="back" href="#/projects"><Icon name="back" size={17}/> Все проекты</a><p className="eyebrow mt-6">ПРОЕКТ {index} / 04</p><h1>{title}</h1><p className="lead max-w-2xl">{description}</p><div className="project-app">{children}</div><m.section className="case-grid" data-reveal {...revealProps(reduced)}><article><h2>Задача</h2><p>{task}</p></article><article><h2>Решение</h2><p>{solution}</p></article><article><h2>Что улучшить</h2><p>{improve}</p></article></m.section></div>;}
+const projectIcons:Record<string,IconName>={'01':'briefcase','02':'cloud','03':'wallet','04':'calendar'};
+export function ProjectLayout({index,title,description,children,task,solution,improve}:{index:string;title:string;description:string;children:ReactNode;task:string;solution:string;improve:string}){
+ const reduced=useReducedMotion();
+ return <div className="page container project-page">
+   <a className="back" href="#/projects"><Icon name="back" size={17}/> Все проекты</a>
+   <div className="project-intro">
+     <div><p className="eyebrow">ПРОЕКТ {index} / 04</p><h1>{title}</h1><p className="lead">{description}</p></div>
+     <div className="project-emblem" aria-hidden="true"><Icon name={projectIcons[index]??'arrow'} size={44}/><span className="mono">{index} / 04</span></div>
+   </div>
+   <div className="project-app">{children}</div>
+   <m.section className="case-grid" data-reveal {...revealProps(reduced)}>
+     <article><h2>Задача</h2><p>{task}</p></article><article><h2>Решение</h2><p>{solution}</p></article><article><h2>Что улучшить</h2><p>{improve}</p></article>
+   </m.section>
+ </div>;
+}
 export function CvLink(){const [ready,setReady]=useState(false);const [checked,setChecked]=useState(false);useEffect(()=>{const ctrl=new AbortController();fetch(import.meta.env.BASE_URL+'cv.pdf',{method:'HEAD',signal:ctrl.signal}).then(r=>{setReady(r.ok&&r.headers.get('content-type')?.includes('pdf')===true);setChecked(true);}).catch(()=>{if(!ctrl.signal.aborted)setChecked(true);});return()=>ctrl.abort();},[]);return ready?<a className="button secondary" href={import.meta.env.BASE_URL+'cv.pdf'} download="Andro-CV.pdf"><Icon name="download"/>Скачать резюме</a>:<a className="button secondary" href="mailto:androandie@gmail.com?subject=Резюме"><Icon name="mail"/>{checked?'Запросить резюме':'Резюме по запросу'}</a>;}

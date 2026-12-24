@@ -111,3 +111,136 @@ body,.site-header,.hero-aside,.project-card,.project-visual,.panel,.stat,.mini-p
 .manicure-booking-row>div:first-child{flex:1;min-width:0}
 .manicure-booking-row .button{flex-shrink:0}
 @media(max-width:650px){.manicure-modes,.manicure-account{display:grid;gap:12px}.manicure-modes .actions>.button{flex:1}.manicure-heading .pill{flex-shrink:0}.manicure-booking-row>div:first-child{flex-basis:100%}.manicure-booking-row .actions{width:100%}.manicure-modes .actions{gap:7px}.manicure-modes .button{padding-inline:9px}.manicure-selected{display:grid}}
+
+/* Project design system: local semantic tokens. The portfolio itself is unchanged. */
+[data-project="jobs"] {
+  --bg:#F3F6FB; --surface:#FFFFFF; --text:#192B44; --muted:#52647C;
+  --accent:#315FAD; --accent-hover:#254987; --on-accent:#FFFFFF; --accent-bg:#E5EEFC;
+  --line:#D4DFEF; --control-line:#798EAA; --secondary-accent:#647BB8;
+  --project-hero:#E6EEFB; --project-mark:#D5E4FB;
+}
+:root.dark [data-project="jobs"] {
+  --bg:#131D2C; --surface:#1C293D; --text:#EEF4FF; --muted:#B0C0D7;
+  --accent:#9DC2FF; --accent-hover:#BCD5FF; --on-accent:#15223A; --accent-bg:#263B58;
+  --line:#374A67; --control-line:#7A91B5; --secondary-accent:#B0BBF1;
+  --project-hero:#1E304B; --project-mark:#2D4264;
+}
+[data-project="weather"] {
+  --bg:#EFF7FB; --surface:#FFFFFF; --text:#19344A; --muted:#506A7D;
+  --accent:#14668E; --accent-hover:#0C5073; --on-accent:#FFFFFF; --accent-bg:#DDEFF9;
+  --line:#D1E4F0; --control-line:#7696AC; --secondary-accent:#C47A30;
+  --project-hero:#DEEFFB; --project-mark:#C5E5F8;
+}
+:root.dark [data-project="weather"] {
+  --bg:#111F2C; --surface:#1A2E3F; --text:#EEF8FF; --muted:#AEC8D9;
+  --accent:#93D7FC; --accent-hover:#B5E5FF; --on-accent:#123047; --accent-bg:#233F55;
+  --line:#39576E; --control-line:#7C9EB5; --secondary-accent:#FFC681;
+  --project-hero:#203B51; --project-mark:#2C536E;
+}
+[data-project="expenses"] {
+  --bg:#F7F3ED; --surface:#FFFFFF; --text:#31291B; --muted:#6A5D4C;
+  --accent:#985A12; --accent-hover:#78430B; --on-accent:#FFFFFF; --accent-bg:#FBEBD6;
+  --line:#E6D8C5; --control-line:#9A866B; --secondary-accent:#BD7432;
+  --project-hero:#F6E8D0; --project-mark:#F1D9B3;
+}
+:root.dark [data-project="expenses"] {
+  --bg:#221C17; --surface:#302820; --text:#FFF3E3; --muted:#D2BFA9;
+  --accent:#FFCB82; --accent-hover:#FFDCAC; --on-accent:#352411; --accent-bg:#523D25;
+  --line:#564532; --control-line:#A08C70; --secondary-accent:#FFAF78;
+  --project-hero:#3F3021; --project-mark:#5C4329;
+}
+[data-project="manicure"] {
+  --bg:#FCF4F5; --surface:#FFFFFF; --text:#412B39; --muted:#765B6B;
+  --accent:#9A4267; --accent-hover:#7D3052; --on-accent:#FFFFFF; --accent-bg:#F9E4EC;
+  --line:#E9D1DB; --control-line:#AA8297; --secondary-accent:#BE6E87;
+  --project-hero:#F6E2E9; --project-mark:#EFD0DD;
+}
+:root.dark [data-project="manicure"] {
+  --bg:#261C25; --surface:#342733; --text:#FFF0F6; --muted:#DCBBD0;
+  --accent:#FFB2D0; --accent-hover:#FFD0E4; --on-accent:#422335; --accent-bg:#523345;
+  --line:#62475B; --control-line:#A8849B; --secondary-accent:#E5A4BC;
+  --project-hero:#412C3D; --project-mark:#5A394F;
+}
+[data-project] {background:var(--bg);color:var(--text);min-height:75vh;transition:background-color .25s ease,color .25s ease}
+[data-project] .project-page {font-family:"Manrope Variable",Inter,Segoe UI,system-ui,sans-serif}
+[data-project] .project-intro {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(22px,4vw,36px);margin-top:20px;background:var(--project-hero);border:1px solid var(--line);border-radius:20px}
+[data-project] .project-intro .eyebrow {color:var(--accent);margin-bottom:8px}
+[data-project] .project-intro h1 {font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.035em;line-height:1.13}
+[data-project] .project-intro .lead {max-width:65ch;margin-bottom:0;font-size:1rem}
+.project-emblem {display:grid;place-items:center;gap:10px;width:108px;min-height:108px;border-radius:20px;background:var(--project-mark);color:var(--accent)}
+.project-emblem span {font-size:.72rem;font-weight:650}
+[data-project] .project-app {align-items:start;grid-template-columns:minmax(0,1fr);gap:16px}
+[data-project] .project-app > * {min-width:0}
+[data-project] .panel {border-radius:16px;box-shadow:0 3px 14px var(--shadow-color)}
+[data-project] .panel h2 {letter-spacing:-.025em;line-height:1.3}
+[data-project] .stat strong {font-variant-numeric:tabular-nums}
+[data-project] .case-grid article {padding:18px;border:1px solid var(--line);background:var(--surface);border-radius:12px}
+[data-project] .panel .alert {color:var(--danger)}
+[data-project] .list-row {overflow-wrap:anywhere}
+[data-project] .button,.project-emblem,[data-project] .project-intro {transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+[data-project="jobs"] .project-app {grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr)}
+.jobs-stats {grid-column:1/-1}
+.jobs-stats .stat {border-top:3px solid var(--accent)}
+.jobs-stats .stat strong {display:block;margin-top:3px;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--accent)}
+.jobs-editor .field-grid {grid-template-columns:1fr}
+.jobs-list .toolbar {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.jobs-list .toolbar>* {min-width:0}
+.jobs-list .list-row {padding:14px 0}
+.jobs-list .pill[data-status="Отказ"] {color:var(--danger);background:var(--surface);border:1px solid var(--line)}
+.jobs-list .pill[data-status="Оффер"] {background:var(--accent);color:var(--on-accent)}
+[data-project="weather"] .project-app {grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}
+.weather-search .toolbar {display:grid;grid-template-columns:1fr 1fr}
+.weather-search .toolbar label {grid-column:1/-1;min-width:0}
+.weather-search .toolbar button {min-width:0;width:100%}
+.weather-forecast .weather-days {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.weather-forecast .weather-day {background:var(--bg);padding:13px 6px;min-width:0;display:grid;justify-items:center;align-content:start;gap:4px;overflow-wrap:anywhere}
+.weather-symbol {color:var(--accent);display:grid;place-items:center;min-height:36px}
+.weather-featured.weather-day {grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;justify-items:start;text-align:left;padding:22px;background:var(--project-hero);border:0;border-radius:14px}
+.weather-featured .weather-symbol {grid-column:2;grid-row:1/5;align-self:center;justify-self:center;padding:0 12px}
+.weather-featured strong {font-size:clamp(2.4rem,5vw,4rem);line-height:1.1;letter-spacing:-.04em}
+.weather-featured span {font-weight:700}
+[data-project="expenses"] .project-app {grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr)}
+.expense-history {grid-column:1/-1}
+.expense-editor .field-grid {grid-template-columns:1fr}
+.expense-stats {grid-template-columns:1fr 1fr}
+.expense-stats .stat:first-child {grid-column:1/-1;background:var(--accent-bg);border-color:var(--line)}
+.expense-stats .stat:first-child strong {font-size:clamp(1.8rem,4vw,2.6rem);color:var(--accent)}
+.expense-chart {padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.expense-chart .bar-track {height:12px;border-radius:99px;background:var(--accent-bg)}
+.expense-chart .bar-fill {border-radius:99px}
+.expense-history .list-row strong {font-variant-numeric:tabular-nums}
+[data-project="manicure"] .project-app {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+[data-project="manicure"] .project-app > :not(.manicure-booking):not(.manicure-records) {grid-column:1/-1}
+[data-project="manicure"] .project-intro {border-radius:24px}
+[data-project="manicure"] .project-emblem {border-radius:50%}
+[data-project="manicure"] .manicure-demo-banner {background:var(--project-hero);grid-template-columns:minmax(0,1fr) auto;align-items:center}
+[data-project="manicure"] .manicure-demo-banner > :nth-child(2) {justify-content:flex-end;max-width:340px}
+[data-project="manicure"] .manicure-demo-banner > :nth-child(n+3) {grid-column:1/-1}
+[data-project="manicure"] .manicure-success {color:var(--accent)}
+[data-project="manicure"] .manicure-booking {border-top:4px solid var(--accent)}
+[data-project="manicure"] .manicure-booking .button.primary {width:100%}
+[data-project="manicure"] .manicure-records:has(+.manicure-schedule) {grid-column:1/-1}
+[data-project="manicure"] .manicure-auth {max-width:100%}
+@media(max-width:850px) {
+  [data-project] .project-app {grid-template-columns:minmax(0,1fr)}
+  .jobs-editor .field-grid,.expense-editor .field-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .weather-forecast .weather-days {grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-project="manicure"] .manicure-demo-banner {grid-template-columns:1fr}
+  [data-project="manicure"] .manicure-demo-banner > :nth-child(2) {justify-content:flex-start;max-width:none}
+}
+@media(max-width:650px) {
+  [data-project] .project-intro {gap:10px;padding:18px;grid-template-columns:minmax(0,1fr)}
+  .project-emblem {display:none}
+  .jobs-stats {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .jobs-stats .stat {padding:9px 7px;overflow-wrap:anywhere}
+  .jobs-stats .stat small {font-size:.7rem;line-height:1.25}
+  .jobs-editor .field-grid,.expense-editor .field-grid {grid-template-columns:1fr}
+  .jobs-list .toolbar {grid-template-columns:1fr 1fr}
+  .jobs-list .toolbar .button {grid-column:1/-1}
+  .weather-forecast .weather-days {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .weather-featured.weather-day {padding:16px}
+  .expense-chart {padding:12px}
+  .expense-chart .flex {flex-wrap:wrap}
+  [data-project="manicure"] .project-app {grid-template-columns:minmax(0,1fr)}
+}
+[data-project] input,[data-project] select,[data-project] label {min-width:0;max-width:100%}
